@@ -1,4 +1,4 @@
-const CACHE='brewdesk-'+self.registration.scope+'-release-1';
+const CACHE='brewdesk-'+self.registration.scope+'-release-2';
 const ASSETS=['./index.html','./pwa.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(new URL(p,self.registration.scope),{cache:'reload'}))))));
 self.addEventListener('message',event=>{if(event.data==='SKIP_WAITING')self.skipWaiting()});
